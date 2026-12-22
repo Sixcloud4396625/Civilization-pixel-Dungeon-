@@ -9,10 +9,23 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ShopkeeperSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.WandmakerSprite;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest;
 import com.watabou.noosa.Game;
+import com.watabou.utils.Bundle;
 
 public class TownResident extends NPC {
 
+    private static final String ROLE = "civilization_role";
+    private int role;
+
+    public TownResident() {
+        this(0);
+    }
+
     public TownResident(int role) {
+        setRole(role);
+    }
+
+    private void setRole(int role) {
+        this.role = role;
         switch (role) {
             case 1:
                 spriteClass = BlacksmithSprite.class;
@@ -21,6 +34,7 @@ public class TownResident extends NPC {
                 spriteClass = WandmakerSprite.class;
                 break;
             default:
+                this.role = 0;
                 spriteClass = ShopkeeperSprite.class;
                 break;
         }
@@ -34,5 +48,17 @@ public class TownResident extends NPC {
         Game.runOnRenderThread(() ->
                 GameScene.show(new WndQuest(this, Messages.get(TownResident.class, "dialog"))));
         return true;
+    }
+
+    @Override
+    public void storeInBundle(Bundle bundle) {
+        super.storeInBundle(bundle);
+        bundle.put(ROLE, role);
+    }
+
+    @Override
+    public void restoreFromBundle(Bundle bundle) {
+        super.restoreFromBundle(bundle);
+        setRole(bundle.getInt(ROLE));
     }
 }
