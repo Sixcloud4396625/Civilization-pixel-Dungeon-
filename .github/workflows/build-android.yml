@@ -8,6 +8,8 @@ on:
     paths:
       - '.gitmodules'
       - 'upstream/**'
+      - 'patches/civilization/**'
+      - 'scripts/apply-civilization.sh'
       - '.github/workflows/build-android.yml'
 
 permissions:
@@ -89,6 +91,9 @@ jobs:
           """)
           print("Applied app name, unique package ID, and custom launcher icon.")
           PY
+
+      - name: Apply Civilization gameplay prototype
+        run: bash scripts/apply-civilization.sh
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
