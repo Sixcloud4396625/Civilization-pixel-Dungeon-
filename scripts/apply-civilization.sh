@@ -20,7 +20,7 @@ from pathlib import Path
 path = Path("upstream/shattered-lab/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/hacks/packs/Packs.java")
 source = path.read_text(encoding="utf-8")
 needle = 'new com.shatteredpixel.shatteredpixeldungeon.hacks.packs.antiworld.alien.AntiworldAlien() //SHD'
-addition = needle + ',\n\t\t\tnew com.shatteredpixel.shatteredpixeldungeon.hacks.packs.civilization.CivilizationPack() // Civilization Pixel Dungeon'
+addition = needle.replace("() //SHD", "(), //SHD") + '\n\t\t\tnew com.shatteredpixel.shatteredpixeldungeon.hacks.packs.civilization.CivilizationPack() // Civilization Pixel Dungeon'
 if "hacks.packs.civilization.CivilizationPack" not in source:
     if needle not in source:
         raise SystemExit("Could not find the end of the Shattered Lab pack registry.")
