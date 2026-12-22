@@ -1,0 +1,4 @@
+[submodule "upstream/shattered-lab"]
+	path = upstream/shattered-lab
+	url = https://github.com/shattered-lab/shattered-lab.git
+	branch = main
