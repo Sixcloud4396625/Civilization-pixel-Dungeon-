@@ -1,4 +1,4 @@
-name: Build Civilization Pixel Dungeon (upstream baseline)
+name: Build Civilization Pixel Dungeon (branded debug APK)
 
 on:
   workflow_dispatch:
@@ -41,6 +41,49 @@ jobs:
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Apply Civilization Pixel Dungeon branding
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          root = Path("upstream/shattered-lab")
+          build = root / "build.gradle"
+          source = build.read_text()
+          source = source.replace("appName = 'Shattered Pixel Dungeon'", "appName = 'Civilization Pixel Dungeon'")
+          source = source.replace("appPackageName = 'com.shatteredpixel.shatteredpixeldungeon'", "appPackageName = 'com.civilizationpixeldungeon.game'")
+          if "appName = 'Civilization Pixel Dungeon'" not in source:
+              raise SystemExit("Could not apply the app name branding.")
+          if "appPackageName = 'com.civilizationpixeldungeon.game'" not in source:
+              raise SystemExit("Could not apply the app package branding.")
+          build.write_text(source)
+
+          manifest = root / "android/src/main/AndroidManifest.xml"
+          text = manifest.read_text().replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/civpd_launcher"')
+          manifest.write_text(text)
+
+          icon = root / "android/src/main/res/drawable/civpd_launcher.xml"
+          icon.parent.mkdir(parents=True, exist_ok=True)
+          icon.write_text("""<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="108"
+              android:viewportHeight="108">
+              <path android:fillColor="#071426" android:pathData="M0,0h108v108h-108z"/>
+              <path android:fillColor="#073B55" android:pathData="M8,54a46,46 0,1 0,92 0a46,46 0,1 0,-92 0"/>
+              <path android:fillColor="#071426" android:pathData="M14,54a40,40 0,1 0,80 0a40,40 0,1 0,-80 0"/>
+              <path android:fillColor="#27364B" android:strokeColor="#D7A83D" android:strokeWidth="2" android:pathData="M23,91V48l10,-8V29l12,7 9,-12 9,12 12,-7v11l10,8v43z"/>
+              <path android:fillColor="#101D30" android:pathData="M43,91V57a11,11 0,0 1,22 0v34z"/>
+              <path android:fillColor="#D9A52E" android:pathData="M35,51l9,-11 10,7 10,-7 9,11v6H35z"/>
+              <path android:fillColor="#FFE27A" android:pathData="M44,47l6,-9 4,6 4,-6 6,9z"/>
+              <path android:fillColor="#9AA9BB" android:pathData="M29,64h9v3h-9zM70,64h9v3h-9zM29,76h9v3h-9zM70,76h9v3h-9z"/>
+              <path android:fillColor="#8C2632" android:pathData="M15,45l8,5v23l-8,-4zM93,45l-8,5v23l8,-4z"/>
+              <path android:fillColor="#F4C84A" android:pathData="M39,85h30v3H39zM48,94h12v3H48z"/>
+          </vector>
+          """)
+          print("Applied app name, unique package ID, and custom launcher icon.")
+          PY
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
@@ -54,7 +97,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: civilization-pixel-dungeon-upstream-debug
+          name: civilization-pixel-dungeon-branded-debug
           path: upstream/shattered-lab/android/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
