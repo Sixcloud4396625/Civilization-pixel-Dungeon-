@@ -70,15 +70,21 @@ jobs:
               android:viewportWidth="108"
               android:viewportHeight="108">
               <path android:fillColor="#071426" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#073B55" android:pathData="M8,54a46,46 0,1 0,92 0a46,46 0,1 0,-92 0"/>
+              <path android:fillColor="#0B2942" android:pathData="M8,54a46,46 0,1 0,92 0a46,46 0,1 0,-92 0"/>
               <path android:fillColor="#071426" android:pathData="M14,54a40,40 0,1 0,80 0a40,40 0,1 0,-80 0"/>
-              <path android:fillColor="#27364B" android:strokeColor="#D7A83D" android:strokeWidth="2" android:pathData="M23,91V48l10,-8V29l12,7 9,-12 9,12 12,-7v11l10,8v43z"/>
-              <path android:fillColor="#101D30" android:pathData="M43,91V57a11,11 0,0 1,22 0v34z"/>
-              <path android:fillColor="#D9A52E" android:pathData="M35,51l9,-11 10,7 10,-7 9,11v6H35z"/>
-              <path android:fillColor="#FFE27A" android:pathData="M44,47l6,-9 4,6 4,-6 6,9z"/>
-              <path android:fillColor="#9AA9BB" android:pathData="M29,64h9v3h-9zM70,64h9v3h-9zM29,76h9v3h-9zM70,76h9v3h-9z"/>
-              <path android:fillColor="#8C2632" android:pathData="M15,45l8,5v23l-8,-4zM93,45l-8,5v23l8,-4z"/>
-              <path android:fillColor="#F4C84A" android:pathData="M39,85h30v3H39zM48,94h12v3H48z"/>
+              <path android:fillColor="#536273" android:strokeColor="#D7A83D" android:strokeWidth="2" android:pathData="M19,22h70v66h-70z"/>
+              <path android:fillColor="#26394D" android:pathData="M24,27h60v56h-60z"/>
+              <path android:fillColor="#9A5A2D" android:strokeColor="#4A2A1B" android:strokeWidth="2" android:pathData="M27,54l7,-10h40l7,10v27h-54z"/>
+              <path android:fillColor="#C27A3B" android:pathData="M29,55h50v24h-50z"/>
+              <path android:fillColor="#75401F" android:pathData="M29,55h50v5h-50z"/>
+              <path android:fillColor="#E0A14C" android:pathData="M32,63h44v3h-44zM32,73h44v3h-44z"/>
+              <path android:fillColor="#E7B84C" android:strokeColor="#7A4A1D" android:strokeWidth="1.5" android:pathData="M48,60h12v17h-12z"/>
+              <path android:fillColor="#4A321E" android:pathData="M52,65h4v6h-4z"/>
+              <path android:fillColor="#F4C84A" android:strokeColor="#8B5B20" android:strokeWidth="1.5" android:pathData="M34,40l4,-14 12,9 8,-13 8,13 12,-9 4,14z"/>
+              <path android:fillColor="#FFE27A" android:pathData="M38,37l3,-7 9,7 8,-11 8,11 9,-7 3,7z"/>
+              <path android:fillColor="#D7A83D" android:pathData="M34,40h48v5h-48z"/>
+              <path android:fillColor="#9AA9BB" android:pathData="M19,18h9v4h-9zM80,18h9v4h-9zM19,88h9v4h-9zM80,88h9v4h-9z"/>
+              <path android:fillColor="#F4C84A" android:pathData="M10,10h5v5h-5zM93,10h5v5h-5zM10,93h5v5h-5zM93,93h5v5h-5z"/>
           </vector>
           """)
           print("Applied app name, unique package ID, and custom launcher icon.")
