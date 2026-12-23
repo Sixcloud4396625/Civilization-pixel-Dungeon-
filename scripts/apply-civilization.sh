@@ -20,7 +20,7 @@ from pathlib import Path
 path = Path("upstream/shattered-lab/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/hacks/packs/Packs.java")
 source = path.read_text(encoding="utf-8")
 needle = 'new com.shatteredpixel.shatteredpixeldungeon.hacks.packs.antiworld.alien.AntiworldAlien() //SHD'
-addition = needle.replace("() //SHD", "(), //SHD") + '\\n\\t\\t\\tnew com.shatteredpixel.shatteredpixeldungeon.hacks.packs.civilization.CivilizationPack() // Civilization Pixel Dungeon'
+addition = needle.replace("() //SHD", "(), //SHD") + '\n\t\t\tnew com.shatteredpixel.shatteredpixeldungeon.hacks.packs.civilization.CivilizationPack() // Civilization Pixel Dungeon'
 if "hacks.packs.civilization.CivilizationPack" not in source:
     if needle not in source:
         raise SystemExit("Could not find the end of the Shattered Lab pack registry.")
@@ -47,13 +47,13 @@ signing_block = """    signingConfigs {
 
 """
 if "civilizationDebug" not in source:
-    anchor = "android {\\n"
+    anchor = "android {\n"
     if anchor not in source:
         raise SystemExit("Could not find the Android Gradle configuration block.")
     source = source.replace(anchor, anchor + signing_block, 1)
 
-debug_anchor = "            versionNameSuffix '-INDEV'\\n"
-debug_signing = "            signingConfig signingConfigs.civilizationDebug\\n"
+debug_anchor = "            versionNameSuffix '-INDEV'\n"
+debug_signing = "            signingConfig signingConfigs.civilizationDebug\n"
 if debug_signing.strip() not in source:
     if debug_anchor not in source:
         raise SystemExit("Could not find the debug build type signing insertion point.")
