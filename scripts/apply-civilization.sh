@@ -19,14 +19,21 @@ from pathlib import Path
 
 path = Path("upstream/shattered-lab/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/hacks/packs/Packs.java")
 source = path.read_text(encoding="utf-8")
-needle = 'new com.shatteredpixel.shatteredpixeldungeon.hacks.packs.antiworld.alien.AntiworldAlien() //SHD'
-addition = needle.replace("() //SHD", "(), //SHD") + '\n\t\t\tnew com.shatteredpixel.shatteredpixeldungeon.hacks.packs.civilization.CivilizationPack() // Civilization Pixel Dungeon'
-if "hacks.packs.civilization.CivilizationPack" not in source:
-    if needle not in source:
-        raise SystemExit("Could not find the end of the Shattered Lab pack registry.")
-    source = source.replace(needle, addition, 1)
+class_name = "hacks.packs.civilization.CivilizationPack"
+anchor = "new com.shatteredpixel.shatteredpixeldungeon.hacks.packs.warped.melee.WarpedMelee(),"
+
+if class_name not in source:
+    if anchor not in source:
+        raise SystemExit("Could not find the start of the Shattered Lab pack registry.")
+    # LibraryLevel has ten fixed gate positions. Register Civilization first
+    # so its branch gets a visible slot instead of falling beyond the last gate.
+    source = source.replace(
+        anchor,
+        "new com.shatteredpixel.shatteredpixeldungeon.hacks.packs.civilization.CivilizationPack(), // Civilization Pixel Dungeon\n\t\t\t" + anchor,
+        1
+    )
     path.write_text(source, encoding="utf-8")
-print("Applied Civilization Pixel Dungeon source and Library branch.")
+print("Applied Civilization Pixel Dungeon source and prioritized its Library gate.")
 PY
 
 # Apply the permanent Civilization debug signing configuration.
