@@ -62,7 +62,7 @@ public class CivilizationCityLevel extends Level {
         int returnGate = cell(13, 1);
         map[returnGate] = Terrain.EXIT;
         transitions.add(new LevelTransition(this, returnGate,
-                LevelTransition.Type.REGULAR_EXIT, 0, 0,
+                LevelTransition.Type.REGULAR_ENTRANCE, 0, 0,
                 LevelTransition.Type.BRANCH_EXIT));
 
         return true;
@@ -118,7 +118,7 @@ public class CivilizationCityLevel extends Level {
 
     @Override
     public boolean activateTransition(Hero hero, LevelTransition transition) {
-        if (transition.type == LevelTransition.Type.REGULAR_EXIT) {
+        if (transition.type == LevelTransition.Type.REGULAR_ENTRANCE) {
             Branches.toLibrary(Branches.byId(CityBranch.ID));
             return true;
         }
