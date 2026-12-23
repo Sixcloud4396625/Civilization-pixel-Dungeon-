@@ -46,7 +46,7 @@ public class TownResident extends NPC {
             return false;
         }
         Game.runOnRenderThread(() ->
-                GameScene.show(new WndQuest(this, Messages.get(TownResident.class, "dialog"))));
+                GameScene.show(new WndQuest(this, Messages.get(TownResident.class, "dialog_" + role))));
         return true;
     }
 
