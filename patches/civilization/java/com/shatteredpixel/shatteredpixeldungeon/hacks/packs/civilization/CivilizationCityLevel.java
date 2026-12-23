@@ -100,9 +100,14 @@ public class CivilizationCityLevel extends Level {
 
     @Override
     protected void createMobs() {
-        addResident(0, 10, 12);
-        addResident(1, 16, 12);
-        addResident(2, 13, 16);
+        // Market square and the four civic buildings now have residents.
+        addResident(0, 10, 12); // market trader
+        addResident(1, 16, 12); // master smith
+        addResident(2, 13, 16); // archivist
+        addResident(0, 5, 5);   // north-west shop
+        addResident(1, 21, 5);  // north-east forge
+        addResident(2, 5, 21);  // south-west archive
+        addResident(0, 21, 21); // south-east home quarter
     }
 
     private void addResident(int role, int x, int y) {
